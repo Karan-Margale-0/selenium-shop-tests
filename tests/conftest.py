@@ -44,7 +44,7 @@ def driver(browser):
 def shop(driver):
     """Start a test already logged in."""
     LoginPage(driver).open().login(USER, PASSWORD)
-    return ShopPage(driver)
+    return ShopPage(driver).wait_until_open()
 
 
 @pytest.hookimpl(hookwrapper=True)

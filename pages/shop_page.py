@@ -14,8 +14,12 @@ class ShopPage:
     def is_open(self):
         return "inventory" in self.driver.current_url
 
+    def wait_until_open(self):
+        self._find(By.CLASS_NAME, "inventory_list")
+        return self
+
     def sort_by(self, visible_text):
-        box = self.driver.find_element(By.CLASS_NAME, "product_sort_container")
+        box = self._find(By.CLASS_NAME, "product_sort_container")
         Select(box).select_by_visible_text(visible_text)
 
     def prices(self):
@@ -35,7 +39,7 @@ class ShopPage:
     # Cart and checkout
     def open_cart(self):
         self._click(By.CLASS_NAME, "shopping_cart_link")
-        self.wait.until(EC.url_contains("cart"))
+        self._find(By.ID, "checkout")
 
     def cart_items(self):
         return [i.text for i in self.driver.find_elements(By.CLASS_NAME, "inventory_item_name")]
@@ -46,17 +50,21 @@ class ShopPage:
 
     def fill_details(self, first, last, postcode):
         for field, value in (("first-name", first), ("last-name", last), ("postal-code", postcode)):
-            self.driver.find_element(By.ID, field).send_keys(value)
+            self._find(By.ID, field).send_keys(value)
         self._click(By.ID, "continue")
 
     def error_message(self):
-        return self.driver.find_element(By.CSS_SELECTOR, "[data-test='error']").text
+        return self._find(By.CSS_SELECTOR, "[data-test='error']").text
 
     def finish(self):
         self._click(By.ID, "finish")
 
     def confirmation(self):
-        return self.wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "complete-header"))).text
+        return self._find(By.CLASS_NAME, "complete-header").text
+
+    def _find(self, by, value):
+        """Wait for the page to show something before using it."""
+        return self.wait.until(EC.visibility_of_element_located((by, value)))
 
     def _click(self, by, value):
         self.wait.until(EC.element_to_be_clickable((by, value))).click()

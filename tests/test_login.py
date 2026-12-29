@@ -7,7 +7,7 @@ from tests.conftest import PASSWORD, USER
 
 def test_correct_login_opens_the_shop(driver):
     LoginPage(driver).open().login(USER, PASSWORD)
-    assert ShopPage(driver).is_open()
+    assert ShopPage(driver).wait_until_open().is_open()
 
 
 @pytest.mark.parametrize(

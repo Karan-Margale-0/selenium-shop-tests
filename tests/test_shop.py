@@ -4,7 +4,9 @@ BIKE_LIGHT = "sauce-labs-bike-light"
 
 def test_sort_by_price_low_to_high(shop):
     shop.sort_by("Price (low to high)")
-    assert shop.prices() == sorted(shop.prices())
+    prices = shop.prices()
+    assert len(prices) == 6
+    assert prices == sorted(prices)
 
 
 def test_cart_count_goes_up_and_down(shop):
